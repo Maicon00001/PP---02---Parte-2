@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Direito Processual Penal - Questões 42 a 100</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .justificativa-card {
+            background-color: #f0f9ff; /* light blue */
+            border-left: 4px solid #3b82f6; /* blue */
+        }
+        .correct-answer {
+            background-color: #dcfce7; /* light green */
+            border-color: #22c55e; /* green */
+        }
+        .wrong-answer {
+            background-color: #fee2e2; /* light red */
+            border-color: #ef4444; /* red */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Quiz de Processo Penal</h1>
+            <p class="text-md text-gray-600 mt-2">Questões 42 a 100 - Simulado Escrevente TJ-SP</p>
+        </header>
+
+        <div id="quiz-container" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+            <div id="question-header" class="mb-6">
+                 <p class="text-lg font-semibold text-gray-700" id="question-number"></p>
+                 <p class="text-lg text-gray-800 mt-2" id="question-text"></p>
+            </div>
+            
+            <div id="options-container" class="grid grid-cols-1 gap-4">
+                <!-- As opções serão inseridas aqui pelo JavaScript -->
+            </div>
+
+            <div id="justificativa-container" class="mt-8 hidden">
+                 <div class="justificativa-card p-5 rounded-lg">
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">Justificativa</h3>
+                    <p id="justificativa-text" class="text-gray-700"></p>
+                 </div>
+            </div>
+
+            <div class="mt-8 flex justify-end">
+                <button id="next-btn" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-transform transform hover:scale-105 hidden">
+                    Próxima Questão
+                </button>
+            </div>
+             <div id="completion-message" class="text-center mt-8 hidden">
+                <h2 class="text-2xl font-bold text-green-600">Parabéns!</h2>
+                <p class="text-gray-700 mt-2">Você concluiu o quiz. Para reiniciar, atualize a página.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizContainer = document.getElementById('quiz-container');
+        const questionNumberEl = document.getElementById('question-number');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const justificativaContainer = document.getElementById('justificativa-container');
+        const justificativaTextEl = document.getElementById('justificativa-text');
+        const nextBtn = document.getElementById('next-btn');
+        const completionMessage = document.getElementById('completion-message');
+
+        // Dados do Quiz (Questões 42 a 100)
+        const quizData = [
+            {
+                number: 42,
+                question: "Se o Ministério Público, devidamente intimado, não comparecer à sessão de julgamento do Tribunal do Júri, o juiz presidente deverá, conforme o Art. 455 do CPP:",
+                options: {
+                    A: "Nomear um promotor ad hoc para atuar na sessão e prosseguir com o julgamento.",
+                    B: "Adiar o julgamento para o primeiro dia desimpedido da mesma reunião, cientificando as partes.",
+                    C: "Dissolver o Conselho de Sentença e redesignar o julgamento para a próxima reunião periódica.",
+                    D: "Julgar o processo extinto por abandono da acusação.",
+                    E: "Determinar o prosseguimento do julgamento, cabendo ao assistente de acusação, se houver, sustentar a denúncia.",
+                    F: "Suspender a sessão e comunicar imediatamente o Procurador-Geral de Justiça para que designe um substituto."
+                },
+                answer: "B",
+                justification: "A ausência do MP, titular da ação penal, impede a realização do julgamento. O Art. 455 do CPP determina o adiamento para o primeiro dia desimpedido da mesma reunião, uma solução que equilibra a necessidade de prosseguimento e o respeito às funções institucionais."
+            },
+            {
+                number: 43,
+                question: "Se a falta, sem escusa legítima, for do advogado do acusado, e outro não for por este constituído, o julgamento será adiado somente uma vez. Na nova data designada, caso o advogado falte novamente, o Art. 456, § 2º, do CPP determina que:",
+                options: {
+                    A: "O julgamento será realizado à revelia, sem defensor.",
+                    B: "O juiz nomeará um defensor ad hoc apenas para o ato e realizará o julgamento no mesmo dia.",
+                    C: "O processo será suspenso até que o réu constitua novo advogado.",
+                    D: "O juiz intimará a Defensoria Pública para o novo julgamento, que será adiado para o primeiro dia desimpedido, observado o prazo mínimo de 10 dias.",
+                    E: "O juiz comunicará novamente a OAB e adiará o julgamento por tempo indeterminado.",
+                    F: "O réu será considerado indefeso e o processo anulado desde a pronúncia."
+                },
+                answer: "D",
+                justification: "Para evitar a protelação indefinida e garantir a defesa técnica, a lei estabelece um procedimento específico para a ausência reiterada do advogado constituído. O juiz deve adiar e intimar a Defensoria Pública, garantindo um prazo mínimo para que o novo defensor se prepare para o julgamento."
+            },
+            {
+                number: 44,
+                question: "O acusado preso não foi conduzido para a sessão de julgamento em plenário. A regra é o adiamento do julgamento. Contudo, o Art. 457, § 2º, do CPP, prevê uma exceção em que o julgamento ocorrerá mesmo sem a presença do réu preso. Qual é essa exceção?",
+                options: {
+                    A: "Se o crime for afiançável.",
+                    B: "Se houver pedido de dispensa de comparecimento subscrito por ele e seu defensor.",
+                    C: "Se as testemunhas de acusação já tiverem sido ouvidas em juízo.",
+                    D: "Se o réu estiver cumprindo pena em regime semiaberto.",
+                    E: "Se a ausência for para garantir a segurança das testemunhas.",
+                    F: "Se o defensor concordar expressamente com a realização do julgamento sem o réu."
+                },
+                answer: "B",
+                justification: "O direito de presença do réu no julgamento não é absoluto. Se ele, de forma voluntária e assistido por seu defensor, manifestar o desejo de não comparecer, o ato pode ser realizado, pois sua vontade foi respeitada."
+            },
+            {
+                number: 45,
+                question: "Uma testemunha, devidamente intimada por mandado a requerimento da parte, que declarou não prescindir de seu depoimento, não comparece à sessão de julgamento. O juiz presidente, conforme o Art. 461, § 1º, do CPP, poderá adotar uma das seguintes condutas:",
+                options: {
+                    A: "Dispensar a oitiva da testemunha e prosseguir com o julgamento.",
+                    B: "Multar a testemunha e determinar que seu depoimento seja substituído pela leitura de suas declarações no inquérito.",
+                    C: "Suspender os trabalhos e mandar conduzir a testemunha coercitivamente, ou adiar o julgamento para o primeiro dia desimpedido, ordenando sua condução.",
+                    D: "Decretar a prisão da testemunha por crime de desobediência e prosseguir com os debates.",
+                    E: "Permitir que a parte substitua a testemunha ausente por outra, que será ouvida imediatamente.",
+                    F: "Anular a sessão de julgamento, por cerceamento de defesa ou de acusação."
+                },
+                answer: "C",
+                justification: "A lei confere ao juiz ferramentas para assegurar a produção da prova considerada importante. Diante da ausência da testemunha, ele pode optar pela condução coercitiva imediata, se possível, ou pelo adiamento do julgamento para garantir que o depoimento seja colhido."
+            },
+            {
+                number: 46,
+                question: "Para a instalação dos trabalhos da sessão de julgamento do Tribunal do Júri, o Art. 463 do CPP exige o comparecimento de um número mínimo de jurados. Qual é esse número?",
+                options: {
+                    A: "25 jurados.",
+                    B: "21 jurados.",
+                    C: "18 jurados.",
+                    D: "15 jurados.",
+                    E: "10 jurados.",
+                    F: "7 jurados."
+                },
+                answer: "D",
+                justification: "A instalação da sessão do júri exige um quórum mínimo para garantir que, mesmo após as recusas peremptórias e dispensas, seja possível formar o Conselho de Sentença com 7 jurados. O Art. 463 fixa esse número em 15 jurados."
+            },
+            {
+                number: 47,
+                question: "Antes do sorteio dos membros do Conselho de Sentença, o juiz presidente fará uma advertência aos jurados, conforme o Art. 466, § 1º, do CPP. A violação dessa advertência, que consiste em comunicar-se com outrem ou manifestar opinião sobre o processo, sujeita o jurado a:",
+                options: {
+                    A: "Apenas exclusão do Conselho de Sentença.",
+                    B: "Apenas multa, no valor de 1 a 10 salários mínimos.",
+                    C: "Exclusão do Conselho e multa, na forma do § 2º do art. 436 deste Código.",
+                    D: "Processo por crime de desobediência e exclusão do Conselho.",
+                    E: "Prisão administrativa de até 24 horas, determinada pelo juiz presidente.",
+                    F: "Apenas uma advertência verbal, a ser consignada em ata."
+                },
+                answer: "C",
+                justification: "A incomunicabilidade dos jurados é essencial para a imparcialidade do julgamento. A violação dessa regra acarreta uma dupla sanção: a exclusão do jurado do Conselho de Sentença e a aplicação de multa, conforme remissão expressa ao Art. 436, § 2º."
+            },
+            {
+                number: 48,
+                question: "Durante a formação do Conselho de Sentença, a defesa e, depois dela, o Ministério Público, poderão recusar jurados sorteados, sem motivar a recusa (recusa peremptória). De acordo com o Art. 468 do CPP, qual o número máximo de recusas para cada parte?",
+                options: {
+                    A: "1 recusa para cada parte.",
+                    B: "2 recusas para cada parte.",
+                    C: "3 recusas para cada parte.",
+                    D: "5 recusas para cada parte.",
+                    E: "7 recusas para cada parte.",
+                    F: "Nenhuma, todas as recusas devem ser motivadas."
+                },
+                answer: "C",
+                justification: "A recusa peremptória é um instrumento de estratégia das partes para compor um conselho que considerem mais imparcial. O Art. 468 do CPP estabelece o limite de 3 recusas imotivadas para cada parte (defesa e acusação)."
+            },
+            {
+                number: 49,
+                question: "Em um processo com dois acusados, a defesa de cada um recusa 3 jurados, totalizando 6 recusas. Devido a outras dispensas, não se obtém o número mínimo de 7 jurados para compor o Conselho. Nesse caso, o Art. 469, § 1º, do CPP, determina que:",
+                options: {
+                    A: "O julgamento será adiado para que suplentes sejam convocados.",
+                    B: "Ocorrerá a separação dos julgamentos.",
+                    C: "O número de recusas será reduzido para 2 para cada defesa.",
+                    D: "O juiz escolherá os jurados faltantes dentre os presentes.",
+                    E: "O julgamento será desaforado para outra comarca.",
+                    F: "Os jurados recusados serão reconvocados para compor o Conselho."
+                },
+                answer: "B",
+                justification: "A lei busca evitar o adiamento do julgamento. Se as recusas das defesas de corréus impedirem a formação do Conselho, a solução legal é a separação dos julgamentos, garantindo que o processo prossiga para o réu que será julgado primeiro."
+            },
+            {
+                number: 50,
+                question: "Formado o Conselho de Sentença, os jurados prestam o compromisso legal. Em seguida, conforme o parágrafo único do Art. 472 do CPP, o jurado receberá cópias:",
+                options: {
+                    A: "Da denúncia, da defesa prévia e do laudo pericial.",
+                    B: "Da pronúncia ou, se for o caso, das decisões posteriores que julgaram admissível a acusação e do relatório do processo.",
+                    C: "De todo o processo, em meio digital, para análise.",
+                    D: "Apenas do relatório do processo, elaborado pelo juiz presidente.",
+                    E: "Das alegações finais da acusação e da defesa na primeira fase.",
+                    F: "Do interrogatório do réu e dos depoimentos das principais testemunhas."
+                },
+                answer: "B",
+                justification: "Para que os jurados possam compreender os limites da acusação, a lei determina que eles recebam cópias das peças processuais chave que definem o objeto do julgamento: a decisão de pronúncia (que admitiu a acusação) e o relatório do processo (que resume os principais fatos e provas)."
+            },
+            {
+                number: 51,
+                question: "Na inquirição das testemunhas arroladas pela defesa em plenário, a ordem de formulação de perguntas, conforme o Art. 473, § 1º, do CPP, será:",
+                options: {
+                    A: "Juiz presidente, Ministério Público, assistente, querelante e, por último, o defensor.",
+                    B: "Juiz presidente, defensor do acusado, Ministério Público, assistente e querelante.",
+                    C: "Defensor do acusado, Ministério Público, assistente, querelante e, por último, o juiz presidente.",
+                    D: "Ministério Público, assistente, querelante, defensor e, por último, o juiz presidente.",
+                    E: "Juiz presidente, jurados, Ministério Público e, por último, o defensor.",
+                    F: "A ordem é livre, a critério do juiz presidente, para garantir a busca da verdade real."
+                },
+                answer: "C",
+                justification: "O sistema de exame direto e cruzado (cross-examination) foi adotado pelo CPP. A parte que arrolou a testemunha (no caso, a defesa) pergunta primeiro, para extrair as informações que lhe interessam. Em seguida, as outras partes (MP, assistente, querelante) fazem o contraexame. O juiz pergunta por último para esclarecer pontos duvidosos. Art. 473. Prestado o compromisso pelas testemunhas (art. 203), iniciar-se-á a inquirição, primeiramente, das que houverem sido arroladas pela acusação e, depois, das arroladas pela defesa, sendo que os jurados poderão fazer perguntas por intermédio do juiz-presidente."
+            },
+            {
+                number: 52,
+                question: "Durante o interrogatório do acusado em plenário, os jurados poderão formular perguntas. De acordo com o Art. 474, § 2º, do CPP, essa formulação de perguntas será feita:",
+                options: {
+                    A: "Diretamente ao acusado, em qualquer momento.",
+                    B: "Por intermédio do juiz presidente.",
+                    C: "Por escrito, entregando as perguntas ao escrivão.",
+                    D: "Apenas após o término das perguntas da acusação e da defesa.",
+                    E: "Por intermédio do Ministério Público.",
+                    F: "Apenas sobre fatos novos não abordados pelas partes."
+                },
+                answer: "B",
+                justification: "Para manter a ordem e a regularidade dos trabalhos, e também para que o juiz possa filtrar perguntas inadequadas ou que possam induzir o réu a erro, a lei estabelece que as perguntas dos jurados devem ser feitas por intermédio do juiz presidente."
+            },
+            {
+                number: 53,
+                question: "O uso de algemas no acusado durante o período em que permanecer no plenário do júri é vedado, como regra. O Art. 474, § 3º, do CPP, admite o uso de algemas excepcionalmente quando for absolutamente necessário a um dos seguintes fins:",
+                options: {
+                    A: "Para evitar a fuga do acusado, independentemente de outras circunstâncias.",
+                    B: "A pedido da família da vítima, para garantir seu conforto emocional.",
+                    C: "À ordem dos trabalhos, à segurança das testemunhas ou à garantia da integridade física dos presentes.",
+                    D: "Em todos os crimes hediondos, por presunção de periculosidade.",
+                    E: "Se o acusado se recusar a responder às perguntas do juiz.",
+                    F: "Para causar impacto psicológico nos jurados sobre a periculosidade do réu."
+                },
+                answer: "C",
+                justification: "Seguindo a Súmula Vinculante 11 do STF, o CPP positivou que o uso de algemas é excepcional e só se justifica em casos de real necessidade para garantir a ordem, a segurança das testemunhas ou a integridade física de todos no plenário. A decisão deve ser fundamentada."
+            },
+            {
+                number: 54,
+                question: "Durante os debates no plenário do júri, o tempo destinado à acusação e à defesa, havendo mais de um acusado, será, conforme o Art. 477, § 2º, do CPP:",
+                options: {
+                    A: "O mesmo de 1 hora e meia para cada, a ser dividido entre os defensores.",
+                    B: "Acrescido de 1 hora para cada, e o tempo da réplica e da tréplica será elevado ao dobro.",
+                    C: "Dobrado para 3 horas para cada, mantendo-se o tempo da réplica e da tréplica.",
+                    D: "Definido pelo juiz presidente, de acordo com a complexidade do caso.",
+                    E: "Acrescido de 30 minutos para cada réu adicional.",
+                    F: "Elevado ao dobro, tanto para a acusação/defesa quanto para a réplica/tréplica."
+                },
+                answer: "B",
+                justification: "Para garantir a ampla defesa em casos de concurso de agentes, a lei prevê a dilatação do tempo. O tempo principal da acusação e da defesa é acrescido de 1 hora, e o tempo da réplica e da tréplica também é dobrado para 2 horas cada."
+            },
+            {
+                number: 55,
+                question: "Durante os debates, as partes não poderão, sob pena de nulidade, fazer referência a determinados atos como argumento de autoridade. Assinale a alternativa que contém uma das vedações expressas no Art. 478 do CPP.",
+                options: {
+                    A: "À decisão de pronúncia ou à determinação do uso de algemas.",
+                    B: "Aos antecedentes criminais do acusado.",
+                    C: "À repercussão do caso na mídia.",
+                    D: "A decisões de outros tribunais em casos semelhantes.",
+                    E: "Ao depoimento de testemunhas que não foram ouvidas em plenário.",
+                    F: "À vida pregressa da vítima."
+                },
+                answer: "A",
+                justification: "O Art. 478 veda expressamente a menção à decisão de pronúncia (para não influenciar os jurados, que poderiam pensar que o juiz já condenou o réu) e ao uso de algemas (para não passar uma imagem de periculosidade presumida), sob pena de nulidade."
+            },
+            {
+                number: 56,
+                question: "Durante o julgamento, não será permitida a leitura de documento ou a exibição de objeto que não tiver sido juntado aos autos com uma antecedência mínima, dando-se ciência à outra parte. De acordo com o Art. 479 do CPP, qual é essa antecedência?",
+                options: {
+                    A: "24 horas.",
+                    B: "48 horas.",
+                    C: "3 dias úteis.",
+                    D: "5 dias corridos.",
+                    E: "10 dias úteis.",
+                    F: "No momento da apresentação do rol de testemunhas."
+                },
+                answer: "C",
+                justification: "Para garantir o contraditório e evitar surpresas que prejudiquem a outra parte, a lei exige que qualquer documento ou objeto a ser usado em plenário seja juntado com antecedência mínima de 3 dias úteis, permitindo que a parte contrária o analise e prepare sua manifestação."
+            },
+            {
+                number: 57,
+                question: "Concluídos os debates, o presidente indagará dos jurados se estão habilitados a julgar ou se necessitam de outros esclarecimentos. Se houver dúvida sobre questão de fato, o Art. 480, § 2º, do CPP, estabelece que:",
+                options: {
+                    A: "O julgamento será dissolvido e designada nova data.",
+                    B: "As partes poderão fazer novas sustentações orais por 10 minutos.",
+                    C: "O presidente prestará esclarecimentos à vista dos autos.",
+                    D: "As testemunhas poderão ser reinquiridas sobre o ponto duvidoso.",
+                    E: "Os jurados deverão decidir com base na dúvida, aplicando o in dubio pro reo.",
+                    F: "O presidente determinará a realização de diligência para sanar a dúvida."
+                },
+                answer: "C",
+                justification: "Se a dúvida dos jurados for sobre uma questão de fato, o juiz presidente, como condutor do processo, tem o dever de esclarecê-la. Ele o fará consultando os autos (depoimentos, laudos, etc.) para prestar a informação correta aos jurados."
+            },
+            {
+                number: 58,
+                question: "Se a verificação de qualquer fato, reconhecida como essencial para o julgamento da causa, não puder ser realizada imediatamente, o juiz presidente dissolverá o Conselho. Se a diligência consistir na produção de prova pericial, o Art. 481, parágrafo único, do CPP, faculta às partes:",
+                options: {
+                    A: "Apenas acompanhar a realização da perícia.",
+                    B: "Formular quesitos e indicar assistentes técnicos, no prazo de 5 dias.",
+                    C: "Recusar o perito nomeado pelo juiz.",
+                    D: "Requerer que a perícia seja realizada por três peritos oficiais.",
+                    E: "Indicar o perito que realizará a prova, em comum acordo.",
+                    F: "Desistir da prova, caso a considerem protelatória."
+                },
+                answer: "B",
+                justification: "Quando uma diligência pericial é determinada durante o julgamento, o contraditório deve ser assegurado. Por isso, a lei abre um prazo de 5 dias para que as partes possam formular quesitos (perguntas ao perito) e indicar assistentes técnicos de sua confiança para acompanhar a perícia."
+            },
+            {
+                number: 59,
+                question: "Os quesitos a serem respondidos pelos jurados serão formulados em uma ordem específica. De acordo com o Art. 483 do CPP, o quesito 'O jurado absolve o acusado?' será formulado:",
+                options: {
+                    A: "Como primeiro quesito, antes da análise de materialidade e autoria.",
+                    B: "Apenas se a defesa requerer expressamente.",
+                    C: "Após respondidos afirmativamente por mais de 3 jurados os quesitos sobre materialidade e autoria.",
+                    D: "Apenas nos casos em que o réu é confesso.",
+                    E: "Como último quesito, após a análise de qualificadoras e causas de diminuição.",
+                    F: "Apenas se a tese defensiva for de negativa de autoria."
+                },
+                answer: "C",
+                justification: "A reforma de 2008 introduziu o quesito genérico de absolvição. Ele só é formulado depois que os jurados reconhecem a materialidade (quesito 1) e a autoria (quesito 2). Se os jurados respondem 'sim' a esses dois quesitos, o juiz é obrigado a perguntar se, ainda assim, eles absolvem o réu, permitindo a absolvição por clemência ou qualquer outro motivo."
+            },
+            {
+                number: 60,
+                question: "A resposta negativa, de mais de 3 jurados, a qualquer dos quesitos sobre a materialidade do fato ou sobre a autoria ou participação, implica, conforme o Art. 483, § 1º, do CPP:",
+                options: {
+                    A: "A desclassificação do crime.",
+                    B: "A anulação do julgamento.",
+                    C: "O encerramento da votação e a absolvição do acusado.",
+                    D: "A formulação de novos quesitos pela defesa.",
+                    E: "A necessidade de o juiz proferir voto de desempate.",
+                    F: "A continuidade da votação para os demais quesitos."
+                },
+                answer: "C",
+                justification: "Se a maioria dos jurados (mais de 3) nega a existência do crime (materialidade) ou que o réu o cometeu (autoria), a votação é encerrada, pois não há mais fundamento para uma condenação. O resultado é a absolvição do acusado."
+            },
+            {
+                number: 61,
+                question: "Sustentada pela defesa a tese de desclassificação da infração para outra de competência do juiz singular, será formulado quesito a respeito. Conforme o Art. 483, § 4º, do CPP, este quesito será respondido:",
+                options: {
+                    A: "Antes dos quesitos de materialidade e autoria.",
+                    B: "Após o segundo ou terceiro quesito, conforme o caso.",
+                    C: "Apenas se os jurados decidirem pela condenação.",
+                    D: "Como último quesito da série.",
+                    E: "Apenas se o Ministério Público concordar com a tese.",
+                    F: "Em uma série distinta de quesitos."
+                },
+                answer: "B",
+                justification: "A tese de desclassificação é subsidiária. Primeiro, os jurados decidem sobre a materialidade e a autoria do crime doloso contra a vida. Se reconhecerem ambos, mas antes de decidirem sobre a absolvição genérica, eles são questionados se o crime foi, na verdade, outro (ex: lesão corporal seguida de morte). Por isso, o quesito é formulado após o segundo (autoria) ou o terceiro (absolvição genérica), dependendo da dinâmica da votação."
+            },
+            {
+                number: 62,
+                question: "Após a leitura dos quesitos em plenário, o juiz presidente indagará das partes se têm requerimento ou reclamação a fazer. Conforme o Art. 484, parágrafo único, do CPP, ainda em plenário, o juiz deverá:",
+                options: {
+                    A: "Entregar aos jurados manuais sobre a legislação aplicável.",
+                    B: "Explicar aos jurados o significado de cada quesito.",
+                    C: "Perguntar aos jurados se eles já têm uma decisão formada.",
+                    D: "Advertir as partes sobre o sigilo da votação.",
+                    E: "Ler trechos da doutrina e jurisprudência sobre os temas dos quesitos.",
+                    F: "Determinar um recesso de 30 minutos para os jurados refletirem."
+                },
+                answer: "B",
+                justification: "Para que os jurados, que são leigos, possam votar de forma consciente, a lei impõe ao juiz presidente o dever de explicar, em plenário e na presença das partes, o significado de cada quesito que será submetido à votação."
+            },
+            {
+                number: 63,
+                question: "Para assegurar o sigilo do voto na sala especial, o oficial de justiça recolherá em urnas separadas:",
+                options: {
+                    A: "Apenas as cédulas correspondentes aos votos 'SIM'.",
+                    B: "Apenas as cédulas correspondentes aos votos 'NÃO'.",
+                    C: "As cédulas correspondentes aos votos e as não utilizadas.",
+                    D: "As cédulas dobradas e as cédulas abertas.",
+                    E: "Os votos dos jurados titulares e os dos suplentes.",
+                    F: "As cédulas de votação e as identidades dos jurados."
+                },
+                answer: "C",
+                justification: "O procedimento visa garantir o sigilo. O jurado recebe duas cédulas ('sim' e 'não'). Ele deposita a que corresponde ao seu voto na urna e a outra, não utilizada, em outra urna, para que ninguém saiba qual foi o seu voto."
+            },
+            {
+                number: 64,
+                question: "Se a resposta a um dos quesitos estiver em contradição com outra já dada, o procedimento correto a ser adotado pelo presidente do Tribunal do Júri, conforme o Art. 490 do CPP, é:",
+                options: {
+                    A: "Anular a votação e dissolver o Conselho de Sentença.",
+                    B: "Considerar a resposta mais favorável ao réu.",
+                    C: "Explicar aos jurados a contradição e submeter novamente à votação os quesitos conflitantes.",
+                    D: "Ignorar a resposta contraditória e prosseguir com a votação.",
+                    E: "Proferir a sentença com base nas respostas não contraditórias.",
+                    F: "Consultar as partes sobre como resolver a contradição."
+                },
+                answer: "C",
+                justification: "O juiz presidente, como fiscal da votação, deve zelar pela coerência das decisões. Detectada a contradição (ex: absolver no quesito 3 e reconhecer uma qualificadora no quesito 4), ele deve explicar o problema aos jurados e repetir a votação dos quesitos contraditórios para que a decisão seja lógica."
+            },
+            {
+                number: 65,
+                question: "No caso de condenação pelo Tribunal do Júri a uma pena igual ou superior a 15 anos de reclusão, o juiz presidente, ao proferir a sentença, determinará a execução provisória das penas. A apelação interposta contra essa decisão, como regra:",
+                options: {
+                    A: "Terá efeito suspensivo automático.",
+                    B: "Não terá efeito suspensivo.",
+                    C: "Terá efeito suspensivo se o réu for primário.",
+                    D: "Terá efeito suspensivo apenas quanto à pena de multa.",
+                    E: "Dependerá de decisão do relator no tribunal para ter efeito suspensivo.",
+                    F: "Terá efeito suspensivo se a decisão dos jurados não for unânime."
+                },
+                answer: "B",
+                justification: "O Art. 492, I, 'e', do CPP, introduzido pelo Pacote Anticrime, estabelece que em condenações pelo júri com pena igual ou superior a 15 anos, a apelação não terá efeito suspensivo, determinando o início imediato do cumprimento da pena. Essa é uma exceção à regra geral do efeito suspensivo da apelação."
+            },
+            {
+                number: 66,
+                question: "Se o Tribunal do Júri desclassificar a infração para outra de competência do juiz singular, e houver crime conexo que não seja doloso contra a vida, a competência para julgar este crime conexo será:",
+                options: {
+                    A: "Do juiz singular para o qual o processo principal foi remetido.",
+                    B: "Do juiz presidente do Tribunal do Júri.",
+                    C: "De um novo sorteio de competência na vara criminal.",
+                    D: "Do próprio Conselho de Sentença, que estenderá seu julgamento.",
+                    E: "Do Juizado Especial Criminal, se a pena for inferior a 2 anos.",
+                    F: "Anulada, devendo o Ministério Público oferecer nova denúncia para o crime conexo."
+                },
+                answer: "B",
+                justification: "O Art. 492, § 2º, do CPP, estabelece que, em caso de desclassificação, a competência para julgar o crime remanescente (não doloso contra a vida) e o crime conexo é do juiz presidente do Tribunal do Júri. Ele assume a jurisdição sobre ambos os delitos."
+            },
+            {
+                number: 67,
+                question: "A ata da sessão de julgamento, que descreverá fielmente todas as ocorrências, será lavrada pelo escrivão e, conforme o Art. 494 do CPP, assinada:",
+                options: {
+                    A: "Apenas pelo juiz presidente.",
+                    B: "Pelo juiz presidente e pelos jurados.",
+                    C: "Pelo juiz presidente e pelas partes.",
+                    D: "Apenas pelo escrivão, que tem fé pública.",
+                    E: "Pelo juiz presidente, pelas partes e por todos os jurados.",
+                    F: "Pelo juiz presidente, pelo promotor e pelo defensor."
+                },
+                answer: "C",
+                justification: "O Art. 495 (e não 494, que foi revogado) estabelece que a ata será assinada pelo juiz presidente e pelas partes (Ministério Público e Defensor). A assinatura das partes confere autenticidade ao registro das ocorrências da sessão."
+            },
+            {
+                number: 68,
+                question: "Dentre as atribuições do juiz presidente do Tribunal do Júri, listadas no Art. 497 do CPP, está a de regulamentar, durante os debates, a intervenção de uma das partes quando a outra estiver com a palavra. O tempo que ele poderá conceder para cada aparte requerido é de:",
+                options: {
+                    A: "1 minuto, improrrogável.",
+                    B: "Até 3 minutos, que serão acrescidos ao tempo da parte interrompida.",
+                    C: "Até 5 minutos, que serão descontados do tempo da parte que aparteia.",
+                    D: "Até 3 minutos, que serão descontados do tempo da parte interrompida.",
+                    E: "O tempo que julgar necessário, sem limitação.",
+                    F: "2 minutos, que não serão acrescidos nem descontados de nenhuma das partes."
+                },
+                answer: "B",
+                justification: "O aparte é uma intervenção breve. O juiz presidente pode autorizá-lo por até 3 minutos, e para não prejudicar a parte que foi interrompida, esse tempo é acrescido ao seu tempo total de manifestação, conforme o Art. 497, XII, do CPP."
+            },
+            {
+                number: 69,
+                question: "No procedimento sumário, a audiência de instrução e julgamento deverá ser realizada no prazo máximo de:",
+                options: {
+                    A: "60 dias.",
+                    B: "90 dias.",
+                    C: "30 dias.",
+                    D: "45 dias.",
+                    E: "15 dias.",
+                    F: "10 dias."
+                },
+                answer: "C",
+                justification: "O procedimento sumário é mais célere que o ordinário. O Art. 531 do CPP estabelece que a audiência una de instrução e julgamento deve ser realizada no prazo máximo de 30 dias."
+            },
+            {
+                number: 70,
+                question: "Na instrução do procedimento sumário, poderão ser inquiridas, conforme o Art. 532 do CPP, até:",
+                options: {
+                    A: "8 testemunhas arroladas pela acusação e 8 pela defesa.",
+                    B: "5 testemunhas arroladas pela acusação e 5 pela defesa.",
+                    C: "3 testemunhas arroladas pela acusação e 3 pela defesa.",
+                    D: "6 testemunhas no total, divididas entre as partes.",
+                    E: "5 testemunhas no total, sendo 3 da acusação e 2 da defesa.",
+                    F: "Um número ilimitado, a critério do juiz."
+                },
+                answer: "B",
+                justification: "O número de testemunhas varia conforme o rito. No procedimento sumário, que é intermediário, o Art. 532 do CPP limita o número a 5 para cada parte (acusação e defesa)."
+            },
+            {
+                number: 71,
+                question: "De acordo com o Art. 538 do CPP, quando o juizado especial criminal encaminhar ao juízo comum as peças existentes para a adoção de outro procedimento (por exemplo, por não encontrar o réu para citação), observar-se-á o procedimento:",
+                options: {
+                    A: "Ordinário.",
+                    B: "Sumário.",
+                    C: "Especial, a depender do crime.",
+                    D: "Sumaríssimo, com as adaptações do juízo comum.",
+                    E: "Do Tribunal do Júri, se houver conexão.",
+                    F: "Um rito híbrido, definido pelo juiz da causa."
+                },
+                answer: "B",
+                justification: "Quando a complexidade ou a impossibilidade de citação pessoal no JECRIM levam o caso ao juízo comum, a lei determina a adoção do rito sumário, por ser mais célere que o ordinário, mantendo-se o espírito de agilidade do procedimento original."
+            },
+            {
+                number: 72,
+                question: "No processo de restauração de autos extraviados ou destruídos, se não existir cópia autêntica ou certidão do processo, o juiz mandará que as partes sejam citadas. Se não forem encontradas, a citação por edital terá o prazo de:",
+                options: {
+                    A: "15 dias, como na citação inicial do processo penal.",
+                    B: "30 dias, devido à complexidade da restauração.",
+                    C: "10 dias.",
+                    D: "5 dias.",
+                    E: "20 dias, para coincidir com o prazo das diligências.",
+                    F: "60 dias, por analogia ao prazo de entrega da carta testemunhável."
+                },
+                answer: "C",
+                justification: "O procedimento de restauração de autos tem prazos próprios. Para a citação por edital das partes não encontradas, o Art. 541, § 3º, do CPP, fixa o prazo específico de 10 dias."
+            },
+            {
+                number: 73,
+                question: "O processo de restauração de autos será realizado na primeira instância, ainda que os autos tenham se extraviado:",
+                options: {
+                    A: "No cartório do distribuidor.",
+                    B: "Durante o transporte por malote.",
+                    C: "Na segunda instância.",
+                    D: "Em poder do Ministério Público.",
+                    E: "No arquivo geral do tribunal.",
+                    F: "Em poder de um perito judicial."
+                },
+                answer: "C",
+                justification: "O Art. 542 do CPP estabelece que o juízo competente para a restauração é o de primeira instância, mesmo que o extravio tenha ocorrido no tribunal. A primeira instância é mais bem aparelhada para realizar as diligências necessárias, como a reinquirição de testemunhas."
+            },
+            {
+                number: 74,
+                question: "No curso da restauração de autos, caso ainda não tenha sido proferida a sentença, as testemunhas serão reinquiridas. O Art. 543, I, do CPP, permite que as testemunhas que tiverem falecido ou se encontrarem em lugar não sabido:",
+                options: {
+                    A: "Tenham seus depoimentos desconsiderados.",
+                    B: "Sejam substituídas por outras.",
+                    C: "Tenham seus depoimentos da fase policial lidos em juízo.",
+                    D: "Impeçam a restauração do processo, que será extinto.",
+                    E: "Sejam substituídas por declarações escritas de seus familiares.",
+                    F: "Tenham seus depoimentos reconstituídos com base na memória do juiz e das partes."
+                },
+                answer: "B",
+                justification: "A lei busca a reconstrução mais fiel possível do processo. Se a testemunha original não pode ser ouvida novamente, a parte que a arrolou tem o direito de substituí-la por outra para não ser prejudicada pela perda dos autos."
+            },
+            {
+                number: 75,
+                question: "O prazo para a conclusão das diligências no processo de restauração de autos, salvo motivo de força maior, é de:",
+                options: {
+                    A: "10 dias.",
+                    B: "15 dias.",
+                    C: "20 dias.",
+                    D: "30 dias.",
+                    E: "45 dias.",
+                    F: "60 dias."
+                },
+                answer: "C",
+                justification: "Visando a celeridade, o Art. 543, § 2º, do CPP, fixa o prazo de 20 dias para a conclusão das diligências de restauração, admitindo prorrogação apenas por motivo de força maior."
+            },
+            {
+                number: 76,
+                question: "Os causadores de extravio de autos responderão pelas custas, em dobro, e também por responsabilidade criminal. A cobrança em dobro das custas, conforme o Art. 546 do CPP, é uma sanção de natureza:",
+                options: {
+                    A: "Penal.",
+                    B: "Administrativa.",
+                    C: "Processual civil.",
+                    D: "Disciplinar.",
+                    E: "Tributária.",
+                    F: "Civil e processual."
+                },
+                answer: "F",
+                justification: "A sanção tem dupla natureza. É civil porque visa reparar o dano causado ao erário com os custos da restauração, e é processual porque está prevista no código de processo como consequência de uma falta cometida no curso do feito. O artigo 546 dispõe que 'Os causadores do extravio responderão pelas custas, em dobro, e por perdas e danos'."
+            },
+            {
+                number: 77,
+                question: "Se, no curso da restauração, aparecerem os autos originais, o procedimento correto, segundo o Art. 547, parágrafo único, do CPP, é:",
+                options: {
+                    A: "Arquivar os autos originais e prosseguir com a restauração, por segurança jurídica.",
+                    B: "Anular a restauração e prosseguir nos autos originais.",
+                    C: "Prosseguir o processo nos autos originais, apensando a eles os autos da restauração.",
+                    D: "Unificar os dois processos, prevalecendo os atos mais recentes.",
+                    E: "Suspender ambos os processos até que uma perícia determine quais autos são mais fidedignos.",
+                    F: "Dar às partes a opção de escolher em quais autos o processo continuará."
+                },
+                answer: "C",
+                justification: "Os autos originais sempre prevalecem. Encontrados, o processo continua neles. O procedimento de restauração, que serviu como uma medida de segurança, é então apensado aos autos principais."
+            },
+            {
+                number: 78,
+                question: "Até a decisão que julgue restaurados os autos, a sentença condenatória em execução continuará a produzir efeito, desde que sua existência seja inequívoca. Uma das formas de comprovar essa existência, segundo o Art. 548 do CPP, é:",
+                options: {
+                    A: "A memória do juiz que proferiu a sentença.",
+                    B: "A publicação da sentença na imprensa oficial.",
+                    C: "O registro em sistemas eletrônicos do tribunal.",
+                    D: "A respectiva guia de execução arquivada na cadeia ou penitenciária.",
+                    E: "O testemunho do escrivão e do promotor que atuaram no caso.",
+                    F: "A certidão de antecedentes criminais do condenado."
+                },
+                answer: "D",
+                justification: "A guia de execução (ou guia de recolhimento) é um documento oficial que formaliza o início do cumprimento da pena e contém os dados essenciais da condenação. Sua existência em arquivo é uma prova robusta de que a sentença existiu e estava em execução."
+            },
+            {
+                number: 79,
+                question: "Os recursos no processo penal são, em regra, voluntários. O Art. 574 do CPP prevê, contudo, casos de recurso a ser interposto de ofício pelo juiz. Assinale a alternativa que apresenta uma dessas hipóteses.",
+                options: {
+                    A: "Da sentença que absolver o réu por falta de provas.",
+                    B: "Da sentença que conceder habeas corpus.",
+                    C: "Da decisão que rejeitar a denúncia ou queixa.",
+                    D: "Da decisão que pronunciar o réu.",
+                    E: "Da sentença que extinguir a punibilidade pela prescrição.",
+                    F: "Da sentença condenatória em crimes hediondos."
+                },
+                answer: "B",
+                justification: "O recurso de ofício (ou reexame necessário) é uma medida de cautela em decisões que afetam o interesse público. O Art. 574, I, do CPP, prevê expressamente o recurso de ofício da decisão que concede habeas corpus, para que a instância superior confirme a legalidade da soltura."
+            },
+            {
+                number: 80,
+                question: "O Ministério Público, como parte no processo penal, interpõe um recurso de apelação contra uma sentença absolutória. Dias depois, reanalisando o caso, decide que o recurso não deve prosseguir. De acordo com o Art. 576 do CPP:",
+                options: {
+                    A: "O Ministério Público poderá desistir do recurso a qualquer tempo.",
+                    B: "O Ministério Público não poderá desistir de recurso que haja interposto.",
+                    C: "A desistência é permitida, desde que fundamentada e homologada pelo juiz.",
+                    D: "A desistência só é permitida se o Procurador-Geral de Justiça concordar.",
+                    E: "O Ministério Público pode desistir do recurso, mas o assistente de acusação pode prosseguir com ele.",
+                    F: "A desistência é vedada apenas para o recurso em sentido estrito, sendo permitida para a apelação."
+                },
+                answer: "B",
+                justification: "Em razão do princípio da indisponibilidade da ação penal, que se estende à fase recursal, o Ministério Público não pode desistir de um recurso que já interpôs. Uma vez iniciado o recurso, ele deve ser levado ao julgamento pela instância superior."
+            },
+            {
+                number: 81,
+                question: "O recurso será interposto por petição ou por termo nos autos. Se o réu não souber ou não puder assinar o nome no termo, o Art. 578, § 1º, do CPP, estabelece que:",
+                options: {
+                    A: "O termo será assinado pelo seu defensor.",
+                    B: "O termo será assinado pelo juiz, que dará fé do ato.",
+                    C: "O termo será assinado por alguém, a seu rogo, na presença de 2 testemunhas.",
+                    D: "A sua impressão digital será colhida no termo, suprindo a assinatura.",
+                    E: "O recurso só poderá ser interposto por petição, através de advogado.",
+                    F: "O escrivão certificará a vontade do réu, e o termo será válido sem assinatura."
+                },
+                answer: "C",
+                justification: "Para garantir a validade e a autenticidade do ato de quem não pode assinar, a lei prevê a figura da assinatura 'a rogo', que é feita por outra pessoa a pedido do interessado, na presença de duas testemunhas que atestam a veracidade da manifestação de vontade."
+            },
+            {
+                number: 82,
+                question: "Interposto o recurso por termo, o escrivão fará conclusos os autos ao juiz até o dia seguinte ao último do prazo. O descumprimento injustificado desse dever sujeita o escrivão à pena de:",
+                options: {
+                    A: "Multa de um salário mínimo.",
+                    B: "Advertência, a ser registrada em sua ficha funcional.",
+                    C: "Suspensão por 10 a 30 dias.",
+                    D: "Remoção compulsória da serventia.",
+                    E: "Processo administrativo disciplinar, sem pena pré-fixada.",
+                    F: "Responsabilidade civil por perdas e danos."
+                },
+                answer: "C",
+                justification: "O Art. 578, § 2º, do CPP, estabelece uma sanção disciplinar específica para o escrivão que atrasar injustificadamente o andamento do recurso: a suspensão de 10 a 30 dias."
+            },
+            {
+                number: 83,
+                question: "O princípio da fungibilidade recursal, previsto no Art. 579 do CPP, permite que a parte não seja prejudicada pela interposição de um recurso por outro. A aplicação desse princípio, contudo, é afastada na hipótese de:",
+                options: {
+                    A: "Erro grosseiro.",
+                    B: "Intempestividade do recurso.",
+                    C: "Má-fé.",
+                    D: "Ausência de preparo.",
+                    E: "Falta de interesse recursal.",
+                    F: "Recurso interposto por parte ilegítima."
+                },
+                answer: "C",
+                justification: "A fungibilidade recursal pressupõe a boa-fé da parte. O Art. 579 é claro ao dizer 'salvo a hipótese de má-fé'. Se a parte interpõe o recurso errado de propósito (por exemplo, para ganhar tempo), o princípio não se aplica."
+            },
+            {
+                number: 84,
+                question: "No caso de concurso de agentes, a decisão do recurso interposto por um dos réus, se fundado em motivos que não sejam de caráter exclusivamente pessoal, aproveitará aos outros. Este é o chamado:",
+                options: {
+                    A: "Efeito devolutivo do recurso.",
+                    B: "Efeito suspensivo do recurso.",
+                    C: "Efeito extensivo do recurso.",
+                    D: "Efeito regressivo do recurso.",
+                    E: "Efeito translativo do recurso.",
+                    F: "Efeito iterativo do recurso."
+                },
+                answer: "C",
+                justification: "Previsto no Art. 580 do CPP, o efeito extensivo garante que a decisão favorável obtida por um corréu se estenda aos demais que não recorreram, desde que a razão da decisão seja objetiva (ex: atipicidade do fato) e não pessoal (ex: menoridade)."
+            },
+            {
+                number: 85,
+                question: "Caberá Recurso em Sentido Estrito (RESE) da decisão que julgar procedentes as exceções, salvo a de:",
+                options: {
+                    A: "Incompetência do juízo.",
+                    B: "Litispendência.",
+                    C: "Coisa julgada.",
+                    D: "Ilegitimidade de parte.",
+                    E: "Suspeição.",
+                    F: "Impedimento."
+                },
+                answer: "E",
+                justification: "O Art. 581, III, do CPP, prevê o cabimento de RESE contra a decisão que julga procedentes as exceções, mas excetua a de suspeição. Contra a decisão que acolhe a suspeição do juiz, não cabe recurso, pois o processo simplesmente passa para seu substituto legal."
+            },
+            {
+                number: 86,
+                question: "O prazo para interposição do Recurso em Sentido Estrito contra a decisão que incluir jurado na lista geral ou desta o excluir é de:",
+                options: {
+                    A: "5 dias, como regra geral.",
+                    B: "10 dias, contados da publicação provisória da lista.",
+                    C: "15 dias, por se tratar de decisão interlocutória complexa.",
+                    D: "20 dias, contado da data da publicação definitiva da lista de jurados.",
+                    E: "30 dias, a contar da ciência pessoal do jurado.",
+                    F: "2 dias, por analogia aos embargos de declaração."
+                },
+                answer: "D",
+                justification: "Esta é uma hipótese específica de RESE com prazo diferenciado. Conforme o Art. 586, parágrafo único, o prazo é de 20 dias, contados da publicação definitiva da lista de jurados, para impugnar a inclusão ou exclusão de um nome."
+            },
+            {
+                number: 87,
+                question: "O Recurso em Sentido Estrito da decisão que pronunciar o réu subirá, em regra, nos próprios autos. Contudo, o Art. 583, parágrafo único, do CPP, estabelece que ele subirá em traslado quando:",
+                options: {
+                    A: "O crime for inafiançável.",
+                    B: "Houver mais de um réu, e qualquer deles se conformar com a decisão ou todos não tiverem sido ainda intimados da pronúncia.",
+                    C: "O recurso for interposto fora do prazo legal, mas recebido pelo juiz.",
+                    D: "A decisão de pronúncia for parcial, abrangendo apenas alguns dos crimes imputados.",
+                    E: "O recurso versar apenas sobre as qualificadoras, e não sobre a pronúncia em si.",
+                    F: "Houver pedido expresso do Ministério Público para a extração do traslado."
+                },
+                answer: "B",
+                justification: "A subida em traslado (cópia das peças principais) ocorre para não paralisar o processo. Se há múltiplos réus e um deles não recorre (ou não foi intimado), o processo pode prosseguir para este, enquanto o recurso do outro sobe em traslado para o tribunal."
+            },
+            {
+                number: 88,
+                question: "O recurso do despacho que julgar quebrada a fiança terá efeito suspensivo, mas esse efeito é limitado. Conforme o Art. 584, § 3º, do CPP, ele suspenderá unicamente:",
+                options: {
+                    A: "O andamento do processo principal.",
+                    B: "A expedição de mandado de prisão contra o réu.",
+                    C: "O efeito de perda da metade do seu valor.",
+                    D: "A obrigação de comparecimento do réu aos atos do processo.",
+                    E: "A perda total do valor da fiança.",
+                    F: "A inscrição do fiador na dívida ativa."
+                },
+                answer: "C",
+                justification: "O Art. 584, § 3º, do CPP, estabelece um efeito suspensivo específico para o RESE contra a quebra da fiança. O recurso suspende apenas a perda de metade do valor, permitindo que outros efeitos da quebra, como a expedição de mandado de prisão, ocorram."
+            },
+            {
+                number: 89,
+                question: "O juiz, ao receber o Recurso em Sentido Estrito com a resposta do recorrido, poderá reformar ou sustentar seu despacho. Esse poder é conhecido como juízo de retratação ou efeito regressivo. Se o juiz reformar o despacho recorrido:",
+                options: {
+                    A: "O recurso perde o objeto e é arquivado.",
+                    B: "A parte contrária, por simples petição, poderá recorrer da nova decisão, se couber recurso.",
+                    C: "O processo é anulado desde a decisão reformada.",
+                    D: "Os autos subirão ao tribunal para que a reforma seja homologada.",
+                    E: "A parte que interpôs o primeiro recurso deverá apresentar novas razões.",
+                    F: "O juiz não pode mais modificar essa nova decisão, que se torna irrecorrível."
+                },
+                answer: "B",
+                justification: "O juízo de retratação pode gerar uma nova decisão que prejudica a parte que não recorreu inicialmente. Para garantir o contraditório e o duplo grau, o Art. 589, parágrafo único, permite que a parte contrária recorra dessa nova decisão por simples petição."
+            },
+            {
+                number: 90,
+                question: "Se a apelação se fundar no fato de a decisão dos jurados ser manifestamente contrária à prova dos autos, e o tribunal der provimento ao recurso, o réu será submetido a novo julgamento. Contudo, o Art. 593, § 3º, do CPP, estabelece que:",
+                options: {
+                    A: "Pelo mesmo motivo, não se admite segunda apelação.",
+                    B: "O segundo julgamento deverá ser realizado em outra comarca.",
+                    C: "O réu não poderá ser condenado a uma pena maior no segundo julgamento.",
+                    D: "A segunda apelação só poderá ser interposta pela defesa.",
+                    E: "O Ministério Público não poderá recorrer do segundo julgamento.",
+                    F: "A segunda apelação será admitida, mas com efeito devolutivo restrito."
+                },
+                answer: "A",
+                justification: "Para proteger a soberania dos veredictos do júri, a lei permite anular a decisão por ser contrária à prova dos autos apenas uma vez. Se o segundo júri chegar à mesma conclusão, essa decisão não poderá ser mais questionada pelo mesmo fundamento."
+            },
+            {
+                number: 91,
+                question: "A apelação de sentença condenatória, como regra, terá efeito suspensivo. O Art. 597 do CPP, no entanto, prevê exceções. Assinale a alternativa que NÃO corresponde a uma exceção ao efeito suspensivo.",
+                options: {
+                    A: "A aplicação provisória de interdições de direitos.",
+                    B: "A aplicação provisória de medidas de segurança.",
+                    C: "O caso de suspensão condicional de pena.",
+                    D: "A obrigação de reparar o dano fixada na sentença.",
+                    E: "Todas as alternativas anteriores são exceções previstas em lei.",
+                    F: "Nenhuma das alternativas anteriores é uma exceção prevista em lei."
+                },
+                answer: "D",
+                justification: "O Art. 597 do CPP lista as exceções ao efeito suspensivo, que são a aplicação provisória de interdições de direitos, medidas de segurança e o caso de suspensão condicional da pena. A obrigação de reparar o dano (natureza cível) não está nessa lista e, portanto, fica suspensa até o trânsito em julgado."
+            },
+            {
+                number: 92,
+                question: "Se o Ministério Público não interpuser apelação da sentença no prazo legal, o ofendido, ainda que não se tenha habilitado como assistente, poderá interpor o recurso. O prazo para a interposição dessa apelação supletiva, conforme o Art. 598, parágrafo único, do CPP, é de:",
+                options: {
+                    A: "5 dias, a contar do término do prazo do MP.",
+                    B: "8 dias, para igualar ao prazo das razões.",
+                    C: "10 dias, por simetria com o JECRIM.",
+                    D: "15 dias, a contar do término do prazo do MP.",
+                    E: "30 dias, por se tratar de parte não oficial.",
+                    F: "O mesmo prazo do MP, mas contado da sua intimação pessoal."
+                },
+                answer: "D",
+                justification: "A apelação supletiva do ofendido tem um prazo maior. O Art. 598, parágrafo único, concede o prazo de 15 dias, que começa a fluir a partir do término do prazo que o Ministério Público tinha para recorrer."
+            },
+            {
+                number: 93,
+                question: "Assinado o termo de apelação, as partes terão prazo para oferecer razões. Nos processos de contravenção, esse prazo, conforme o Art. 600 do CPP, será de:",
+                options: {
+                    A: "8 dias, como na regra geral.",
+                    B: "10 dias.",
+                    C: "5 dias.",
+                    D: "3 dias.",
+                    E: "2 dias.",
+                    F: "24 horas."
+                },
+                answer: "D",
+                justification: "Para os processos de contravenção penal, o procedimento recursal é mais célere. O Art. 600, caput, estabelece o prazo específico de 3 dias para a apresentação das razões de apelação."
+            },
+            {
+                number: 94,
+                question: "Se o apelante declarar, na petição ou no termo de interposição, que deseja arrazoar na superior instância, os autos serão remetidos ao tribunal ad quem. Lá, as partes serão notificadas para os prazos legais por:",
+                options: {
+                    A: "Oficial de justiça.",
+                    B: "Carta com aviso de recebimento.",
+                    C: "Publicação oficial.",
+                    D: "E-mail com confirmação de leitura.",
+                    E: "Contato telefônico certificado.",
+                    F: "Edital afixado na sede do tribunal."
+                },
+                answer: "C",
+                justification: "Quando as razões são apresentadas no tribunal, a intimação das partes para o ato é feita, via de regra, pela publicação no órgão oficial (Diário de Justiça), conforme dispõe o Art. 600, § 4º, do CPP."
+            },
+            {
+                number: 95,
+                question: "Findos os prazos para razões, os autos serão remetidos à instância superior. No caso previsto no Art. 603, segunda parte (comarcas que não são sede de Tribunal de Apelação), em que fica em cartório um traslado, o prazo para remessa dos autos originais será de:",
+                options: {
+                    A: "5 dias.",
+                    B: "10 dias.",
+                    C: "15 dias.",
+                    D: "20 dias.",
+                    E: "30 dias.",
+                    F: "60 dias."
+                },
+                answer: "E",
+                justification: "O Art. 601, § 1º, estabelece um procedimento específico para comarcas do interior. Após o prazo de 2 dias para o traslado, o escrivão tem um prazo de 30 dias para remeter os autos originais ao tribunal. (Nota: O Art. 603 trata da carta testemunhável, a referência correta é o 601)."
+            },
+            {
+                number: 96,
+                question: "Quando não for unânime a decisão de segunda instância, desfavorável ao réu, admitem-se embargos infringentes e de nulidade. Se o desacordo for parcial (por exemplo, 2 votos pela condenação por homicídio qualificado e 1 voto pela condenação por homicídio simples), os embargos:",
+                options: {
+                    A: "Serão inadmitidos, pois a decisão foi condenatória em ambos os votos.",
+                    B: "Devolverão ao tribunal a análise de toda a matéria do processo.",
+                    C: "Serão restritos à matéria objeto de divergência (no caso, a qualificadora).",
+                    D: "Terão efeito suspensivo sobre toda a decisão.",
+                    E: "Poderão ser opostos tanto pela defesa quanto pela acusação.",
+                    F: "Terão o prazo de 5 dias para interposição."
+                },
+                answer: "C",
+                justification: "O Art. 609, parágrafo único, do CPP, estabelece que, se a divergência for parcial, os embargos infringentes terão seu efeito devolutivo restrito à matéria que foi objeto do voto vencido. No exemplo, a discussão se limitaria à presença ou não da qualificadora."
+            },
+            {
+                number: 97,
+                question: "Nos recursos em sentido estrito (com exceção do de habeas corpus) e nas apelações de sentenças em processo de contravenção ou crime com pena de detenção, os autos irão com vista ao procurador-geral pelo prazo de 5 dias e, em seguida, ao relator por igual prazo. Na sessão de julgamento, o presidente concederá a palavra aos advogados ou às partes que a solicitarem pelo prazo de:",
+                options: {
+                    A: "5 minutos.",
+                    B: "10 minutos.",
+                    C: "15 minutos.",
+                    D: "20 minutos.",
+                    E: "30 minutos.",
+                    F: "O mesmo prazo das alegações finais de primeira instância."
+                },
+                answer: "B",
+                justification: "Para esses recursos de rito mais simples, a sustentação oral em segunda instância é mais breve. O Art. 610, parágrafo único, do CPP, fixa o prazo de 10 minutos para a manifestação oral das partes."
+            },
+            {
+                number: 98,
+                question: "Nas apelações interpostas de sentenças proferidas em processos por crime a que a lei comine pena de reclusão, os prazos para vista ao procurador-geral e para o relator e revisor serão:",
+                options: {
+                    A: "Mantidos em 5 dias.",
+                    B: "Ampliados ao dobro (10 dias).",
+                    C: "Reduzidos para 3 dias.",
+                    D: "Unificados em um prazo comum de 15 dias.",
+                    E: "Fixados pelo regimento interno do tribunal.",
+                    F: "De 8 dias, por simetria com as razões de apelação."
+                },
+                answer: "B",
+                justification: "Para crimes mais graves (punidos com reclusão), o procedimento no tribunal é mais amplo. O Art. 613 do CPP determina que os prazos para o parecer do procurador-geral e para o relator e revisor são de 10 dias, o dobro do prazo dos crimes com pena de detenção."
+            },
+            {
+                number: 99,
+                question: "No julgamento das apelações, o tribunal, câmara ou turma poderá, conforme o Art. 616 do CPP:",
+                options: {
+                    A: "Apenas confirmar ou reformar a sentença, sem produzir novas provas.",
+                    B: "Proceder a novo interrogatório do acusado, reinquirir testemunhas ou determinar outras diligências.",
+                    C: "Apenas determinar a conversão do julgamento em diligência para o juízo de primeiro grau.",
+                    D: "Apenas analisar as provas já constantes dos autos, sem reinquirição.",
+                    E: "Anular o processo, mas nunca absolver o réu diretamente.",
+                    F: "Modificar a pena, mas nunca a classificação do crime."
+                },
+                answer: "B",
+                justification: "O tribunal de apelação não é um mero revisor do que foi feito na primeira instância. O Art. 616 confere poderes instrutórios à segunda instância, permitindo que, se necessário para a correta decisão do caso, determine a produção de novas provas ou a repetição de atos instrutórios."
+            },
+            {
+                number: 100,
+                question: "O Art. 617 do CPP consagra o princípio da ne reformatio in pejus, que veda o agravamento da pena quando somente o réu houver apelado da sentença. Isso significa que:",
+                options: {
+                    A: "O tribunal não pode, em recurso exclusivo da defesa, reconhecer uma qualificadora que o juiz de primeiro grau afastou.",
+                    B: "O tribunal não pode alterar os fundamentos da sentença, mesmo que para manter a mesma pena.",
+                    C: "O tribunal pode aumentar a pena-base, desde que compense com uma atenuante, mantendo a pena final inalterada.",
+                    D: "A pena não pode ser agravada, mas o regime de cumprimento pode ser modificado para um mais gravoso.",
+                    E: "A proibição de agravar a pena se aplica em qualquer hipótese de recurso, mesmo que da acusação.",
+                    F: "O tribunal não pode agravar a pena, mas pode fixar um valor de reparação de danos que não constava na sentença."
+                },
+                answer: "A",
+                justification: "A proibição da 'reforma para pior' impede que a situação do réu seja agravada em recurso exclusivo seu. Reconhecer uma qualificadora que o juiz de primeiro grau não aplicou seria uma clara piora na situação do réu, o que é vedado pelo princípio."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        function loadQuestion() {
+            // Limpa o estado anterior
+            justificativaContainer.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            completionMessage.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+            
+            if (currentQuestionIndex < quizData.length) {
+                const currentQuestion = quizData[currentQuestionIndex];
+                questionNumberEl.textContent = `Questão ${currentQuestion.number}`;
+                questionTextEl.textContent = currentQuestion.question;
+
+                for (const key in currentQuestion.options) {
+                    const option = document.createElement('button');
+                    option.className = 'w-full text-left p-4 border-2 border-gray-300 rounded-lg hover:bg-gray-50 hover:border-blue-500 focus:outline-none focus:border-blue-500 transition-colors';
+                    option.innerHTML = `<span class="font-bold mr-2">${key})</span> ${currentQuestion.options[key]}`;
+                    option.dataset.answer = key;
+                    option.addEventListener('click', selectAnswer);
+                    optionsContainer.appendChild(option);
+                }
+            } else {
+                 // Fim do quiz
+                quizContainer.querySelector('#question-header').classList.add('hidden');
+                completionMessage.classList.remove('hidden');
+            }
+        }
+
+        function selectAnswer(e) {
+            const selectedButton = e.currentTarget;
+            const selectedAnswer = selectedButton.dataset.answer;
+            const correctAnswer = quizData[currentQuestionIndex].answer;
+
+            Array.from(optionsContainer.children).forEach(button => {
+                button.disabled = true; // Desabilita todas as opções
+                 if (button.dataset.answer === correctAnswer) {
+                    button.classList.add('correct-answer');
+                    button.classList.remove('border-gray-300');
+                 } else if (button.dataset.answer === selectedAnswer) {
+                    button.classList.add('wrong-answer');
+                    button.classList.remove('border-gray-300');
+                 }
+            });
+
+            // Mostra a justificativa
+            justificativaTextEl.textContent = quizData[currentQuestionIndex].justification;
+            justificativaContainer.classList.remove('hidden');
+            
+            // Mostra o botão de próxima
+            if (currentQuestionIndex < quizData.length -1) {
+                nextBtn.classList.remove('hidden');
+            } else {
+                completionMessage.classList.remove('hidden');
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            loadQuestion();
+        });
+
+        // Inicia o quiz
+        loadQuestion();
+    </script>
+
+</body>
+</html>
